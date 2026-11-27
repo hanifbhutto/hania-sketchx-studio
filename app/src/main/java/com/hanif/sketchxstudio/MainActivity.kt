@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.Context
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -199,7 +199,7 @@ fun ShippingScreen() {
 
 @Composable
 fun DonationScreen() {
-    const val DONATION_URL = "https://sketchxstudioltd.com/donate"
+    val donationUrl = "https://sketchxstudioltd.com/donate"
     val context = LocalContext.current
 
     var timeLeft by remember {
@@ -209,7 +209,6 @@ fun DonationScreen() {
     LaunchedEffect(Unit) {
         while(true) {
             delay(1000L)
-            // Simple countdown ticker simulation
             val c = Calendar.getInstance()
             val days = 14 - (c.get(Calendar.DAY_OF_YEAR) % 14)
             val hours = 23 - c.get(Calendar.HOUR_OF_DAY)
@@ -242,7 +241,7 @@ fun DonationScreen() {
                 listOf("£5", "£10", "£25", "£50").forEach {
                     Button(
                         onClick = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(DONATION_URL))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(donationUrl))
                             context.startActivity(intent)
                         },
                         modifier = Modifier.weight(1.5f),
@@ -256,7 +255,7 @@ fun DonationScreen() {
         item {
             Button(
                 onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(DONATION_URL))
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(donationUrl))
                     context.startActivity(intent)
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
@@ -266,21 +265,21 @@ fun DonationScreen() {
             }
         }
         item {
-            Text("Official Link: $DONATION_URL", fontSize = 12.sp, color = Color.Gray)
+            Text("Official Link: $donationUrl", fontSize = 12.sp, color = Color.Gray)
         }
     }
 }
 
 @Composable
 fun SocialPostsScreen() {
-    const val DONATION_URL = "https://sketchxstudioltd.com/donate"
+    val donationUrl = "https://sketchxstudioltd.com/donate"
     val context = LocalContext.current
 
     val posts = listOf(
-        "We are facing a critical moment at SKETCH X STUDIO LTD. Our emergency goal of £1,500 is vital for us to overcome current hurdles. Please support us, retweet, and share our journey. Every little bit counts. $DONATION_URL",
-        "Art is our passion, but right now we need your solidarity. Help us reach our £1,500 emergency goal so we can continue creating custom hand-drawn portraits for you. Share & support: $DONATION_URL",
-        "Times are tough, but our artistic spirit remains unbroken. Support SKETCH X STUDIO LTD's £1,500 emergency fund appeal. Please retweet and donate if you can: $DONATION_URL"
-    }
+        "We are facing a critical moment at SKETCH X STUDIO LTD. Our emergency goal of £1,500 is vital for us to overcome current hurdles. Please support us, retweet, and share our journey. Every little bit counts. $donationUrl",
+        "Art is our passion, but right now we need your solidarity. Help us reach our £1,500 emergency goal so we can continue creating custom hand-drawn portraits for you. Share & support: $donationUrl",
+        "Times are tough, but our artistic spirit remains unbroken. Support SKETCH X STUDIO LTD's £1,500 emergency fund appeal. Please retweet and donate if you can: $donationUrl"
+    )
 
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
